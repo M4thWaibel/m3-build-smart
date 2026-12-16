@@ -9,9 +9,12 @@ const arquivos = import.meta.glob("../assets/Projeto*/*.{jpg,JPG,jpeg,JPEG,png,P
   import: "default",
 }) as Record<string, string>;
 
-const fotosDaPasta = (pasta: string): string[] =>
+// `soDoDrive`: mostra apenas as fotos com o nome que a M3 usa no Drive ("P11 foto 01"); as
+// fotos anteriores da obra continuam na pasta, mas não aparecem no site.
+const fotosDaPasta = (pasta: string, { soDoDrive = false } = {}): string[] =>
   Object.entries(arquivos)
     .filter(([caminho]) => caminho.includes(`/Projeto ${pasta} `))
+    .filter(([caminho]) => !soDoDrive || caminho.includes(`/P${pasta} foto `))
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
     .map(([, url]) => url);
 
@@ -25,8 +28,8 @@ export type Obra = {
   situacao: "entregue" | "em_andamento";
   /** Linha abaixo do título na página da obra. */
   subtitulo: string;
-  /** Texto da obra em destaque na Home e de "Sobre a obra". */
-  descricao: string;
+  /** Texto da obra em destaque na Home e de "Sobre a obra". Sem ele, a página omite a seção. */
+  descricao?: string;
   /** Linha do cartão, abaixo do título. */
   resumo: string;
   /** Linhas da ficha técnica além de Local, Ano e Situação, que saem dos campos acima. */
@@ -124,8 +127,8 @@ export const obras: Obra[] = [
       { rotulo: "Dimensões", valor: "60 × 120 m" },
       { rotulo: "Estrutura", valor: "Pré-moldada e metálica" },
     ],
-    cota: "120 m",
-    fotos: fotosDaPasta("9"),
+    cota: "60 m",
+    fotos: fotosDaPasta("9", { soDoDrive: true }),
   },
   {
     slug: "galpoes-industriais-boituva",
@@ -197,7 +200,7 @@ export const obras: Obra[] = [
       { rotulo: "Terreno", valor: "Mais de 40 mil m²" },
       { rotulo: "Estrutura", valor: "Pré-moldada" },
     ],
-    fotos: fotosDaPasta("11"),
+    fotos: fotosDaPasta("11", { soDoDrive: true }),
   },
   {
     slug: "galpao-para-estoque-piracicaba",
@@ -248,6 +251,22 @@ export const obras: Obra[] = [
     ficha: [{ rotulo: "Área", valor: "48 mil m²" }],
     fotos: fotosDaPasta("12"),
   },
+  {
+    // Descrição pendente com a M3
+    slug: "galpao-industrial-itu",
+    titulo: "Galpão Industrial",
+    cidade: "Itu, SP",
+    ano: "2026",
+    situacao: "em_andamento",
+    subtitulo: "Galpão industrial em Itu, SP.",
+    resumo: "Itu, SP. 84.000 m² com vão livre de 25 m.",
+    ficha: [
+      { rotulo: "Área", valor: "84.000 m²" },
+      { rotulo: "Vão livre", valor: "25 m" },
+    ],
+    cota: "vão livre 25 m",
+    fotos: fotosDaPasta("14"),
+  },
 ];
 
 export const obraPorSlug = (slug?: string) => obras.find((obra) => obra.slug === slug);
@@ -263,9 +282,9 @@ export const obrasPorSlugs = (slugs: string[]) =>
     return obra;
   }).filter((obra): obra is Obra => Boolean(obra));
 
-/** Obra em destaque na Home e os três cartões ao lado dela. */
-export const DESTAQUE = "galpao-fabril-boituva";
-export const VITRINE = ["galpao-logistico-cerquilho", "galpao-industrial-piracicaba", "predio-administrativo-boituva"];
+/** Obra em destaque na Home e os três cartões: a ordem da pasta "4 obras principais" do Drive da M3. */
+export const DESTAQUE = "complexo-industrial-saltinho";
+export const VITRINE = ["galpao-industrial-itu", "galpao-industrial-piracicaba", "predio-administrativo-boituva"];
 
 /** As três obras seguintes na lista, dando a volta no fim; a própria obra nunca entra. */
 export const outrasObras = (slug: string, quantidade = 3) => {

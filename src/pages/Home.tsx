@@ -151,7 +151,9 @@ const Home = () => (
           <div>
             <p className="text-rotulo text-aco">{rotuloDaSituacao(destaque)}</p>
             <h3 className="mt-[18px] font-display text-t2-m font-semibold lg:mt-[22px] lg:text-t2">{destaque.titulo}</h3>
-            <p className="mt-[18px] text-texto text-aco lg:mt-[22px]">{destaque.descricao}</p>
+            {destaque.descricao && (
+              <p className="mt-[18px] text-texto text-aco lg:mt-[22px]">{destaque.descricao}</p>
+            )}
             <FichaTecnica
               linhas={[{ rotulo: "Local", valor: destaque.cidade }, ...destaque.ficha]}
               className="mt-[18px] lg:mt-[22px]"

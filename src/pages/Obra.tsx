@@ -47,7 +47,7 @@ const Obra = () => {
 
       {/* No celular a ficha e o pedido vêm antes do texto; a partir de lg ficam na coluna da direita */}
       <div className="moldura flex flex-col pb-12 lg:grid lg:grid-cols-[minmax(0,776px)_440px] lg:justify-between lg:gap-16 lg:pb-[120px] lg:pt-[72px]">
-        <aside className="pt-9 lg:col-start-2 lg:row-start-1 lg:pt-0">
+        <aside className={`pt-9 lg:row-start-1 lg:pt-0 ${obra.descricao ? "lg:col-start-2" : "lg:col-start-1"}`}>
           <h2 className="font-display text-t3 font-semibold">Ficha técnica</h2>
           <FichaTecnica linhas={fichaCompleta(obra)} className="mt-1.5 lg:mt-2" />
           <ChamadaOrcamento
@@ -55,10 +55,12 @@ const Obra = () => {
             className="mt-7 lg:mt-10"
           />
         </aside>
-        <section className="pt-12 lg:col-start-1 lg:row-start-1 lg:pt-0">
-          <h2 className="font-display text-t2-m font-semibold lg:text-t2">Sobre a obra</h2>
-          <p className="mt-4 text-texto lg:mt-6 lg:text-grande">{obra.descricao}</p>
-        </section>
+        {obra.descricao && (
+          <section className="pt-12 lg:col-start-1 lg:row-start-1 lg:pt-0">
+            <h2 className="font-display text-t2-m font-semibold lg:text-t2">Sobre a obra</h2>
+            <p className="mt-4 text-texto lg:mt-6 lg:text-grande">{obra.descricao}</p>
+          </section>
+        )}
       </div>
 
       <section className="border-t border-linha bg-white py-12 lg:border-0 lg:bg-concreto lg:pb-[120px] lg:pt-24">

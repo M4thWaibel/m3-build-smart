@@ -1,0 +1,219 @@
+{
+  "principais": [
+    11,
+    14,
+    9,
+    4
+  ],
+  "obras": {
+    "1": {
+      "info": null,
+      "fotos": {
+        "P1 foto 01.jpg": "f6db480c6b565e20171c7e9ee96a2721",
+        "P1 foto 02.jpg": "223aefb3d6a89b7062275899f2d83f92",
+        "P1 foto 03.jpg": "c3eda30f41c679cda3e7a23ec60431a1"
+      }
+    },
+    "2": {
+      "info": {
+        "ficha": {
+          "Área": "2.600 m²",
+          "Vão livre": "22 m"
+        },
+        "titulo": "Galpão Industrial",
+        "cidade": "Boituva, SP",
+        "ano": "2024",
+        "situacao": "concluída",
+        "descricao": "Com pilares pré-moldados, vigas de rolamento e estrutura metálica de cobertura, proporcionando amplo vão livre e excelente aproveitamento interno.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "DJI_0022.JPG": "42e1f1cd154e6e0a45a88642f717e55b",
+        "DJI_0265.JPG": "44c5fe50f095d16ef33b831f16e6b1a8"
+      }
+    },
+    "3": {
+      "info": null,
+      "fotos": {
+        "Foto 1.jpeg": "7d4c9b978464851e729cf890dfad9a38",
+        "foto 2.jpg": "54f460118888239bce37a794476641b8",
+        "foto 3.JPG": "f9ae1957515205778553a977ec4f7815"
+      }
+    },
+    "4": {
+      "info": null,
+      "fotos": {
+        "DJI_0120.JPG": "fc9a9673e50aab6d056a76edfa1234bc",
+        "DJI_0121.JPG": "3999da639d6e3d964d5afd1a2e328d74",
+        "DJI_0485.JPG": "7df9ad734c98721da2fb0bdd065d0d54"
+      }
+    },
+    "5": {
+      "info": {
+        "ficha": {
+          "Área": "4.000 m²",
+          "Vão livre": "30 m"
+        },
+        "titulo": "Galpões Industriais",
+        "cidade": "Boituva, SP",
+        "ano": "2024",
+        "situacao": "concluída",
+        "descricao": "Conjunto de quatro galpões com pilares pré-moldados e estrutura metálica de cobertura, desenvolvidos para garantir amplitude, durabilidade e eficiência nas operações.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "DJI_0322.JPG": "29a2f3b6c7c62a280c6905374b9e6c16",
+        "DJI_0384.JPG": "24424b21e2afa11b4accfc53d0286f30"
+      }
+    },
+    "6": {
+      "info": {
+        "ficha": {
+          "Área": "9.650 m²",
+          "Vão livre": "24 m"
+        },
+        "titulo": "Fundação e Pilares",
+        "cidade": "Piracicaba, SP",
+        "ano": "2024",
+        "situacao": "concluída",
+        "descricao": "Execução de fundações e pilares pré-moldados projetada para oferecer amplo vão livre e excelente desempenho estrutural.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "DJI_0628.JPG": "516886aaad7961146483cfe971b1501d",
+        "DJI_0634.jpeg": "1ede51b648fc16c53514c78a6626ca56",
+        "DJI_0635.JPG": "20d2a265046dc376aa054cdefcafa86b"
+      }
+    },
+    "7": {
+      "info": {
+        "ficha": {
+          "Área": "1.500 m²",
+          "Vão livre": "20 m"
+        },
+        "titulo": "Galpão de Lona",
+        "cidade": "Cerquilho, SP",
+        "ano": "2023",
+        "situacao": "concluída",
+        "descricao": "Com estrutura metálica galvanizada e cobertura em lona, projetado para proporcionar leveza, praticidade e resistência às intempéries.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "WhatsApp Image 2025-05-22 at 13.12.37.jpeg": "af63fbecb8f8f3cbbdea68595a3900a3"
+      }
+    },
+    "8": {
+      "info": {
+        "ficha": {
+          "Área": "2.100 m²",
+          "Vão livre": "27 m"
+        },
+        "titulo": "Galpões para Estoque",
+        "cidade": "Saltinho, SP",
+        "ano": "2024",
+        "situacao": "concluída",
+        "descricao": "Com estrutura em concreto pré-moldado, vigas de cobertura protendidas e painéis de fechamento, projetados para garantir robustez, durabilidade e amplo espaço interno.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "DJI_0029.JPG": "6dd0757020ea396d8b5a362726f0a814",
+        "DJI_0032.JPG": "8b3f327af466687d6ee3ebacdde2060e",
+        "WhatsApp Image 2025-05-22 at 13.12.40.jpeg": "d01d4ff67e519e5aa409c693396c56d5"
+      }
+    },
+    "9": {
+      "info": {
+        "ficha": {
+          "Área": "7.200 m²",
+          "Dimensões": "60 x 120 m"
+        },
+        "titulo": "Galpão Industrial",
+        "cidade": "Piracicaba, SP",
+        "ano": "2026",
+        "situacao": "em andamento",
+        "descricao": "Galpão com pilares pré-moldados, vigas de rolamento e estrutura metálica de cobertura, projetado para oferecer ampla resistência e eficiência construtiva.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "P9 foto 01.jpg": "73028ae706647cf5aa7cc96c1f69a535",
+        "P9 foto 02.jpg": "25116635d025ed0157ef2c473417c975",
+        "P9 foto 03.JPG": "2e60c5d1521d493ad95a90ad28e8fd19"
+      }
+    },
+    "10": {
+      "info": {
+        "ficha": {
+          "Área": "870 m²",
+          "Pé-direito": "8 m"
+        },
+        "titulo": "Galpão para Estoque",
+        "cidade": "Piracicaba, SP",
+        "ano": "2023",
+        "situacao": "concluída",
+        "descricao": "Com fundações, muro de arrimo de 4 m, pilares pré-moldados e painéis de fechamento, garantindo segurança estrutural e ótimo aproveitamento interno.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "P10 foto 01.jpg": "754df02678a9fb3e84bf66b5dd6521a3",
+        "P10 foto 02.jpg": "70cea17399b298929431b85c186261d2",
+        "P10 foto 03.jpg": "633c2f494b9a1b75a24ed9a55018fef4"
+      }
+    },
+    "11": {
+      "info": {
+        "ficha": {
+          "Terreno": "mais de 40 mil m²"
+        },
+        "titulo": "Complexo Industrial",
+        "cidade": "Saltinho, SP",
+        "ano": "2025",
+        "situacao": "em andamento",
+        "descricao": "Com mais de 40 mil m² de terreno e diversos galpões em estrutura pré-moldada, projetado para oferecer robustez, eficiência e flexibilidade às operações industriais.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "P11 foto 01.JPG": "821231a3016d8ae06e3a130f7ea5d604",
+        "P11 foto 02.JPG": "20040dfbea9b88353d0791e7f5045f26",
+        "P11 foto 03.JPG": "0c1c7a305b8b23d61110d2ba5982516b"
+      }
+    },
+    "12": {
+      "info": {
+        "ficha": {
+          "Área": "48 mil m²"
+        },
+        "titulo": "Complexo Industrial",
+        "cidade": "Piracicaba, SP",
+        "ano": "2025",
+        "situacao": "em andamento",
+        "descricao": "Com 48 mil m² e diversos galpões, incluindo áreas industriais, refeitório e vestiários, projetado para garantir funcionalidade, conforto e eficiência operacional.",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "DJI_0092.JPG": "4eed25a29481ec79d231318ec7e49c88",
+        "DJI_0217.JPG": "a68fa07670d1a03639e00e28144a1c87",
+        "DJI_0833.JPG": "98d131fe26210eab8e8d075443638015"
+      }
+    },
+    "14": {
+      "info": {
+        "ficha": {
+          "Área": "84.000 m²",
+          "Vão livre": "25 m"
+        },
+        "titulo": "Galpão Industrial",
+        "cidade": "Itu, SP",
+        "ano": "2026",
+        "situacao": "em andamento",
+        "descricao": "",
+        "publicar": "sim"
+      },
+      "fotos": {
+        "P14 foto 01.jpg": "e5021dcab8078f1760c9d36e6205f489",
+        "P14 foto 02.jpg": "b3c6da988aa46487bb8f4eed1795a073",
+        "P14 foto 03.jpg": "7c1be847d5f8787a1d5352f7a43940e9",
+        "P14 foto 04.jpg": "79b9442edc2598072a736a83c46d83dc"
+      }
+    }
+  }
+}

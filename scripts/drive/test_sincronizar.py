@@ -41,6 +41,10 @@ class Rotina(unittest.TestCase):
             "ficha": [{"rotulo": "Vão livre", "valor": "30 m"}], "cota": "vão livre 30 m",
             "resumo": "Itu, SP. 10 m² com vão livre de 30 m, 2026."})
 
+    def test_resumo_aceita_area_construida(self):
+        self.assertEqual(s.resumo(s.ler_info(INFO.replace("Área:", "Área construída:"))),
+                         "Itu, SP. 10 m² com vão livre de 25 m, 2026.")
+
     def test_obra_nova_completa_entra(self):
         leitura, dados, fotos, _, _ = self.com_obra("15")
         self.assertEqual(dados["obras"]["15"]["slug"], "galpao-itu-15")

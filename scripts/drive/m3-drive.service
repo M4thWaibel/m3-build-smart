@@ -1,0 +1,14 @@
+# Unit de USUÁRIO do `dev` na VPS (~/.config/systemd/user/). Roda o script do clone, que o
+# atualizar-repos traz do GitHub todo dia às 03:00.
+[Unit]
+Description=Site da M3: leva as mudanças do Drive para um PR
+
+[Service]
+Type=oneshot
+# Antes do merge que trouxe o script, não há o que rodar
+ExecCondition=/usr/bin/test -f %h/repos/m3-build-smart/scripts/drive/sincronizar.py
+Environment=LANG=C.UTF-8
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/repos/m3-build-smart/scripts/drive/sincronizar.py
+TimeoutStartSec=45min
+Nice=10

@@ -3,6 +3,11 @@
 // Fotos: cada obra lê a própria pasta em src/assets ("Projeto N ..."). Para trocar ou
 // acrescentar fotos basta mexer na pasta; a primeira em ordem de nome é a capa.
 // Arquivos .txt e .DNG (RAW, que o navegador não exibe) ficam de fora.
+//
+// O que a M3 muda no Drive chega por src/data/drive.json, escrito pela rotina de scripts/drive, e
+// vale por cima do que está aqui. Obra nova do Drive existe só lá.
+import drive from "./drive.json";
+
 const arquivos = import.meta.glob("../assets/Projeto*/*.{jpg,JPG,jpeg,JPEG,png,PNG}", {
   eager: true,
   query: "?url",
@@ -21,6 +26,8 @@ const fotosDaPasta = (pasta: string, { soDoDrive = false } = {}): string[] =>
 export type LinhaDeFicha = { rotulo: string; valor: string };
 
 export type Obra = {
+  /** O N da pasta "Projeto N", aqui e no Drive. */
+  numero: number;
   slug: string;
   titulo: string;
   cidade: string;
@@ -39,8 +46,9 @@ export type Obra = {
   fotos: string[];
 };
 
-export const obras: Obra[] = [
+const obrasDaqui: Obra[] = [
   {
+    numero: 1,
     slug: "galpao-fabril-boituva",
     titulo: "Galpão Fabril",
     cidade: "Boituva, SP",
@@ -59,6 +67,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("1"),
   },
   {
+    numero: 4,
     slug: "predio-administrativo-boituva",
     titulo: "Prédio Administrativo",
     cidade: "Boituva, SP",
@@ -76,6 +85,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("4"),
   },
   {
+    numero: 3,
     slug: "galpao-logistico-cerquilho",
     titulo: "Galpão Logístico",
     cidade: "Cerquilho, SP",
@@ -95,6 +105,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("3"),
   },
   {
+    numero: 2,
     slug: "galpao-industrial-boituva",
     titulo: "Galpão Industrial",
     cidade: "Boituva, SP",
@@ -113,6 +124,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("2"),
   },
   {
+    numero: 9,
     slug: "galpao-industrial-piracicaba",
     titulo: "Galpão Industrial",
     cidade: "Piracicaba, SP",
@@ -131,6 +143,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("9", { soDoDrive: true }),
   },
   {
+    numero: 5,
     slug: "galpoes-industriais-boituva",
     titulo: "Galpões Industriais",
     cidade: "Boituva, SP",
@@ -150,6 +163,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("5"),
   },
   {
+    numero: 7,
     slug: "galpao-de-lona-cerquilho",
     titulo: "Galpão de Lona",
     cidade: "Cerquilho, SP",
@@ -169,6 +183,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("7"),
   },
   {
+    numero: 8,
     slug: "galpoes-para-estoque-saltinho",
     titulo: "Galpões para Estoque",
     cidade: "Saltinho, SP",
@@ -187,6 +202,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("8"),
   },
   {
+    numero: 11,
     slug: "complexo-industrial-saltinho",
     titulo: "Complexo Industrial",
     cidade: "Saltinho, SP",
@@ -203,6 +219,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("11", { soDoDrive: true }),
   },
   {
+    numero: 10,
     slug: "galpao-para-estoque-piracicaba",
     titulo: "Galpão para Estoque",
     cidade: "Piracicaba, SP",
@@ -221,6 +238,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("10"),
   },
   {
+    numero: 6,
     slug: "fundacao-e-pilares-piracicaba",
     titulo: "Fundação e Pilares",
     cidade: "Piracicaba, SP",
@@ -239,6 +257,7 @@ export const obras: Obra[] = [
     fotos: fotosDaPasta("6"),
   },
   {
+    numero: 12,
     slug: "complexo-industrial-piracicaba",
     titulo: "Complexo Industrial",
     cidade: "Piracicaba, SP",
@@ -253,6 +272,7 @@ export const obras: Obra[] = [
   },
   {
     // Descrição pendente com a M3
+    numero: 14,
     slug: "galpao-industrial-itu",
     titulo: "Galpão Industrial",
     cidade: "Itu, SP",
@@ -269,6 +289,48 @@ export const obras: Obra[] = [
   },
 ];
 
+type DoDrive = Partial<Omit<Obra, "numero" | "fotos">> & { fotos?: string[]; oculta?: boolean };
+const doDrive = drive.obras as Record<string, DoDrive>;
+
+/** As fotos pelo nome do arquivo, na ordem que veio do Drive. */
+const fotosPorNome = (numero: number, nomes: string[]) =>
+  nomes.flatMap((nome) =>
+    Object.entries(arquivos)
+      .filter(([caminho]) => caminho.includes(`/Projeto ${numero} `) && caminho.endsWith(`/${nome}`))
+      .map(([, url]) => url),
+  );
+
+/** Troca a linha de mesmo rótulo ("Área" também acha "Área construída"), soma as novas e tira as vazias. */
+const juntarFicha = (atual: LinhaDeFicha[], nova: LinhaDeFicha[]) => {
+  const linhas = [...atual];
+  for (const linha of nova) {
+    const i = linhas.findIndex(({ rotulo }) => rotulo === linha.rotulo || rotulo.startsWith(`${linha.rotulo} `));
+    if (i >= 0) linhas[i] = { rotulo: linhas[i].rotulo, valor: linha.valor };
+    else linhas.push(linha);
+  }
+  return linhas.filter(({ valor }) => valor);
+};
+
+const comDrive = (obra: Obra): Obra => {
+  const { fotos, ficha, oculta: _oculta, ...campos } = doDrive[obra.numero] ?? {};
+  return {
+    ...obra,
+    ...campos,
+    ficha: juntarFicha(obra.ficha, ficha ?? []),
+    fotos: fotos ? fotosPorNome(obra.numero, fotos) : obra.fotos,
+  };
+};
+
+const vazia = { titulo: "", cidade: "", ano: "", situacao: "em_andamento", subtitulo: "", resumo: "" } as const;
+const numerosDaqui = obrasDaqui.map(({ numero }) => numero);
+const soNoDrive: Obra[] = Object.entries(doDrive)
+  .filter(([numero, { slug }]) => slug && !numerosDaqui.includes(Number(numero)))
+  .map(([numero, { slug }]) => ({ ...vazia, numero: Number(numero), slug: slug as string, ficha: [], fotos: [] }));
+
+export const obras: Obra[] = [...obrasDaqui, ...soNoDrive]
+  .filter(({ numero }) => !doDrive[numero]?.oculta)
+  .map(comDrive);
+
 export const obraPorSlug = (slug?: string) => obras.find((obra) => obra.slug === slug);
 
 /**
@@ -283,8 +345,9 @@ export const obrasPorSlugs = (slugs: string[]) =>
   }).filter((obra): obra is Obra => Boolean(obra));
 
 /** Obra em destaque na Home e os três cartões: a ordem da pasta "4 obras principais" do Drive da M3. */
-export const DESTAQUE = "complexo-industrial-saltinho";
-export const VITRINE = ["galpao-industrial-itu", "galpao-industrial-piracicaba", "predio-administrativo-boituva"];
+export const [DESTAQUE, ...VITRINE] = drive.principais.flatMap((numero) =>
+  obras.filter((obra) => obra.numero === numero).map(({ slug }) => slug),
+);
 
 /** As três obras seguintes na lista, dando a volta no fim; a própria obra nunca entra. */
 export const outrasObras = (slug: string, quantidade = 3) => {

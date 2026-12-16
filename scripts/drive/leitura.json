@@ -7,7 +7,19 @@
   ],
   "obras": {
     "1": {
-      "info": null,
+      "info": {
+        "ficha": {
+          "Área": "4.360 m²",
+          "Vão livre": "38 m",
+          "Estrutura": "Pré-moldada e metálica"
+        },
+        "titulo": "Galpão Fabril",
+        "cidade": "Boituva, SP",
+        "ano": "2024",
+        "situacao": "concluída",
+        "descricao": "Estrutura em concreto pré-moldado e metálica, pensada para unir eficiência, resistência e funcionalidade.",
+        "publicar": "sim"
+      },
       "fotos": {
         "P1 foto 01.jpg": "f6db480c6b565e20171c7e9ee96a2721",
         "P1 foto 02.jpg": "223aefb3d6a89b7062275899f2d83f92",
@@ -33,7 +45,20 @@
       }
     },
     "3": {
-      "info": null,
+      "info": {
+        "ficha": {
+          "Área construída": "3.420 m²",
+          "Vão livre": "30 m",
+          "Estrutura": "Pilares pré-moldados",
+          "Fechamento": "Alvenaria"
+        },
+        "titulo": "Galpão Logístico",
+        "cidade": "Cerquilho, SP",
+        "ano": "2023",
+        "situacao": "concluída",
+        "descricao": "Pilares pré-moldados e fechamento em alvenaria, pensados para oferecer amplitude, resistência e praticidade operacional.",
+        "publicar": "sim"
+      },
       "fotos": {
         "Foto 1.jpeg": "7d4c9b978464851e729cf890dfad9a38",
         "foto 2.jpg": "54f460118888239bce37a794476641b8",
@@ -41,7 +66,19 @@
       }
     },
     "4": {
-      "info": null,
+      "info": {
+        "ficha": {
+          "Área construída": "2.620 m²",
+          "Altura": "24,5 m, 6 andares",
+          "Estrutura": "Pré-moldada, lajes alveolares"
+        },
+        "titulo": "Prédio Administrativo",
+        "cidade": "Boituva, SP",
+        "ano": "2025",
+        "situacao": "concluída",
+        "descricao": "Estrutura totalmente pré-moldada, com lajes alveolares para maior eficiência e precisão construtiva.",
+        "publicar": "sim"
+      },
       "fotos": {
         "DJI_0120.JPG": "fc9a9673e50aab6d056a76edfa1234bc",
         "DJI_0121.JPG": "3999da639d6e3d964d5afd1a2e328d74",

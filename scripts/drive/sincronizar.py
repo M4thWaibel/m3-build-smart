@@ -139,8 +139,9 @@ def montar_leitura(itens, ler_texto):
 def resumo(info):
     ficha = {chave(r): v for r, v in info["ficha"].items()}
     medidas = []
-    if ficha.get("area"):
-        medidas.append(ficha["area"])
+    area = ficha.get("area") or ficha.get("area construida")
+    if area:
+        medidas.append(area)
     elif ficha.get("terreno"):
         medidas.append(f"Terreno de {ficha['terreno']}")
     if ficha.get("vao livre"):
